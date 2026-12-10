@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>매장 출근 QR</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      text-align: center;
+      background: #f4f6f9;
+      color: #202124;
+      margin: 0;
+      padding: 40px 20px;
+    }
+    .box {
+      max-width: 380px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 28px 24px;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+    }
+    .sub {
+      margin: 0 0 20px;
+      font-size: 14px;
+      color: #5f6368;
+    }
+    #qrcode {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px;
+      background: #fff;
+      border: 1px solid #e0e3e7;
+      border-radius: 12px;
+    }
+    .timer {
+      margin-top: 18px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #1a73e8;
+    }
+    .guide {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #5f6368;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>출근 QR 스캔</h1>
+    <p class="sub">스마트폰 카메라로 QR을 스캔해 주세요</p>
+    <div id="qrcode"></div>
+    <div class="timer" id="timer">30초 후 갱신</div>
+    <p class="guide">
+      아이폰·안드로이드 기본 카메라로 찍은 뒤<br />
+      브라우저에서 이름과 PIN 번호를 입력해 주세요.
+    </p>
+  </div>
+
+  <script>
+    // index.html이 올라갈 실제 웹 주소로 바꾸세요. (예: https://내아이디.github.io/attendance/index.html)
+    const ATTEND_URL = "https://YOUR-USERNAME.github.io/attendance/index.html";
+    const INTERVAL_SEC = 30;
+
+    function renderQR() {
+      const bucket = Math.floor(Date.now() / (INTERVAL_SEC * 1000));
+      const url = `${ATTEND_URL}?t=${bucket}`;
+      const box = document.getElementById("qrcode");
+      box.innerHTML = "";
+      new QRCode(box, {
+        text: url,
+        width: 220,
+        height: 220
+      });
+    }
+
+    renderQR();
+    setInterval(() => {
+      const rem = INTERVAL_SEC - (Math.floor(Date.now() / 1000) % INTERVAL_SEC);
+      document.getElementById("timer").textContent = `${rem}초 후 갱신`;
+      if (rem === INTERVAL_SEC) {
+        renderQR();
+      }
+    }, 500);
+  </script>
+</body>
+</html>
